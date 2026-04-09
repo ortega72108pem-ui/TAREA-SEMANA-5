@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portal Educativo</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    display:flex;
+}
+
+/* MENU */
+.menu{
+    width:220px;
+    background:#1e293b;
+    color:white;
+    height:100vh;
+    padding:20px;
+}
+
+.menu h2{
+    text-align:center;
+}
+
+.menu button{
+    width:100%;
+    margin:10px 0;
+    padding:10px;
+    border:none;
+    background:#334155;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.menu button:hover{
+    background:#475569;
+}
+
+/* CONTENIDO */
+.contenido{
+    flex:1;
+    padding:20px;
+    background:#f1f5f9;
+}
+
+.titulo{
+    background:linear-gradient(90deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:15px;
+    font-size:24px;
+    text-align:center;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* INPUT */
+input, button{
+    margin:5px;
+    padding:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+    <h2>📘 Portal</h2>
+
+    <button onclick="mostrar('inicio')">Inicio</button>
+    <button onclick="mostrar('ej1')">Ejercicio 1</button>
+    <button onclick="mostrar('ej2')">Ejercicio 2</button>
+    <button onclick="mostrar('ej3')">Ejercicio 3</button>
+    <button onclick="mostrar('ej4')">Ejercicio 4</button>
+    <button onclick="mostrar('ej5')">Ejercicio 5</button>
+    <button onclick="mostrar('ej6')">Ejercicio 6</button>
+    <button onclick="mostrar('ej7')">Ejercicio 7</button>
+    <button onclick="mostrar('ej8')">Ejercicio 8</button>
+    <button onclick="mostrar('ej9')">Ejercicio 9</button>
+    <button onclick="mostrar('ej10')">Ejercicio 10</button>
+</div>
+
+<div class="contenido">
+
+<div class="titulo">🚀 PORTAL EDUCATIVO INSTITUCIONAL</div>
+
+<!-- INICIO -->
+<div id="inicio" class="card">
+    <h2>Bienvenido</h2>
+    <p>Sistema con ejercicios de JavaScript desarrollados profesionalmente.</p>
+</div>
+
+<!-- EJERCICIO 1 -->
+<div id="ej1" class="card" style="display:none;">
+<h3>Número positivo, negativo o cero</h3>
+<input id="n1">
+<button onclick="ej1()">Evaluar</button>
+<p id="r1"></p>
+</div>
+
+<!-- EJERCICIO 2 -->
+<div id="ej2" class="card" style="display:none;">
+<h3>Promedio de 3 notas</h3>
+<input id="a"><input id="b"><input id="c">
+<button onclick="ej2()">Calcular</button>
+<p id="r2"></p>
+</div>
+
+<!-- EJERCICIO 3 -->
+<div id="ej3" class="card" style="display:none;">
+<h3>Mayor de 3 números</h3>
+<input id="m1"><input id="m2"><input id="m3">
+<button onclick="ej3()">Calcular</button>
+<p id="r3"></p>
+</div>
+
+<!-- EJERCICIO 4 -->
+<div id="ej4" class="card" style="display:none;">
+<h3>Mayor de edad</h3>
+<input id="edad">
+<button onclick="ej4()">Verificar</button>
+<p id="r4"></p>
+</div>
+
+<!-- EJERCICIO 5 -->
+<div id="ej5" class="card" style="display:none;">
+<h3>Descuento</h3>
+<input id="monto">
+<button onclick="ej5()">Calcular</button>
+<p id="r5"></p>
+</div>
+
+<!-- EJERCICIO 6 -->
+<div id="ej6" class="card" style="display:none;">
+<h3>Celsius a Fahrenheit</h3>
+<input id="cel">
+<button onclick="ej6()">Convertir</button>
+<p id="r6"></p>
+</div>
+
+<!-- EJERCICIO 7 -->
+<div id="ej7" class="card" style="display:none;">
+<h3>Año bisiesto</h3>
+<input id="anio">
+<button onclick="ej7()">Verificar</button>
+<p id="r7"></p>
+</div>
+
+<!-- EJERCICIO 8 -->
+<div id="ej8" class="card" style="display:none;">
+<h3>Área del triángulo</h3>
+<input id="base"><input id="altura">
+<button onclick="ej8()">Calcular</button>
+<p id="r8"></p>
+</div>
+
+<!-- EJERCICIO 9 -->
+<div id="ej9" class="card" style="display:none;">
+<h3>Día de la semana</h3>
+<input id="dia">
+<button onclick="ej9()">Mostrar</button>
+<p id="r9"></p>
+</div>
+
+<!-- EJERCICIO 10 -->
+<div id="ej10" class="card" style="display:none;">
+<h3>Múltiplos de 3 y 5</h3>
+<input id="num">
+<button onclick="ej10()">Verificar</button>
+<p id="r10"></p>
+</div>
+
+</div>
+
+<script>
+function mostrar(id){
+    let secciones = document.querySelectorAll(".card");
+    secciones.forEach(sec => sec.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+
+/* FUNCIONES */
+
+//1
+function ej1(){
+let n=Number(document.getElementById("n1").value);
+document.getElementById("r1").innerHTML = n>0?"Positivo":n<0?"Negativo":"Cero";
+}
+
+//2
+function ej2(){
+let a=+document.getElementById("a").value;
+let b=+document.getElementById("b").value;
+let c=+document.getElementById("c").value;
+document.getElementById("r2").innerHTML="Promedio: "+((a+b+c)/3).toFixed(2);
+}
+
+//3
+function ej3(){
+let a=+m1.value,b=+m2.value,c=+m3.value;
+document.getElementById("r3").innerHTML="Mayor: "+Math.max(a,b,c);
+}
+
+//4
+function ej4(){
+let e=+edad.value;
+document.getElementById("r4").innerHTML=e>=18?"Mayor":"Menor";
+}
+
+//5
+function ej5(){
+let m=+monto.value;
+let d=m>=100?m*0.1:m>=50?m*0.05:0;
+document.getElementById("r5").innerHTML="Total: "+(m-d);
+}
+
+//6
+function ej6(){
+let c=+cel.value;
+document.getElementById("r6").innerHTML=(c*9/5+32).toFixed(2)+" °F";
+}
+
+//7
+function ej7(){
+let a=+anio.value;
+document.getElementById("r7").innerHTML=((a%4==0&&a%100!=0)||a%400==0)?"Bisiesto":"No bisiesto";
+}
+
+//8
+function ej8(){
+let b=+base.value,h=+altura.value;
+document.getElementById("r8").innerHTML="Área: "+(b*h/2);
+}
+
+//9
+function ej9(){
+let d=+dia.value;
+let dias=["","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+document.getElementById("r9").innerHTML=dias[d]||"Inválido";
+}
+
+//10
+function ej10(){
+let n=+num.value;
+document.getElementById("r10").innerHTML=(n%3==0&&n%5==0)?"Sí":"No";
+}
+</script>
+
+</body>
+</html>

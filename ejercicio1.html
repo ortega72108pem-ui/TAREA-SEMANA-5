@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Número positivo, negativo o cero</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f4f4f4;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, button {
+            margin: 10px;
+            padding: 8px;
+            width: 80%;
+        }
+
+        #resultado {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h2>Clasificación de Número</h2>
+
+    <input type="number" id="numero" placeholder="Ingrese un número">
+
+    <button id="btnVerificar">Verificar</button>
+
+    <p id="resultado"></p>
+</div>
+
+<script>
+function verificarNumero() {
+    let num = Number(document.getElementById("numero").value);
+
+    if (isNaN(num)) {
+        document.getElementById("resultado").innerHTML = "⚠️ Ingrese un número válido";
+        return;
+    }
+
+    if (num > 0) {
+        document.getElementById("resultado").innerHTML = "El número es POSITIVO";
+    } else if (num < 0) {
+        document.getElementById("resultado").innerHTML = "El número es NEGATIVO";
+    } else {
+        document.getElementById("resultado").innerHTML = "El número es CERO";
+    }
+}
+
+document.getElementById("btnVerificar").addEventListener("click", verificarNumero);
+</script>
+
+</body>
+</html>

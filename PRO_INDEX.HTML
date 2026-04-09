@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portal Educativo Profesional</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    display:flex;
+    background:#eef2f7;
+}
+
+/* MENU */
+.menu{
+    width:260px;
+    background:linear-gradient(180deg,#1e3a8a,#0f172a);
+    color:white;
+    height:100vh;
+    padding:20px;
+}
+
+.menu h2{
+    text-align:center;
+    font-style:italic;
+    animation:fadeIn 2s;
+}
+
+.menu button{
+    width:100%;
+    margin:6px 0;
+    padding:10px;
+    border:none;
+    background:#334155;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.menu button:hover{
+    background:#2563eb;
+    transform:scale(1.05);
+}
+
+/* CONTENIDO */
+.contenido{
+    flex:1;
+    padding:20px;
+}
+
+/* TITULO */
+.titulo{
+    background:linear-gradient(90deg,#2563eb,#9333ea);
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    text-decoration: underline;
+    animation:slideDown 1s;
+}
+
+/* TARJETAS */
+.card{
+    display:none;
+    background:white;
+    padding:20px;
+    margin-top:20px;
+    border-radius:12px;
+    border-left:10px solid;
+    animation:fadeIn 0.6s;
+}
+
+/* COLORES DIFERENTES */
+#ej1{border-color:#ef4444;}
+#ej2{border-color:#22c55e;}
+#ej3{border-color:#3b82f6;}
+#ej4{border-color:#eab308;}
+#ej5{border-color:#f97316;}
+#ej6{border-color:#06b6d4;}
+#ej7{border-color:#10b981;}
+#ej8{border-color:#ec4899;}
+#ej9{border-color:#6366f1;}
+#ej10{border-color:#14b8a6;}
+
+/* TITULOS */
+.ejercicio{
+    font-weight:bold;
+    text-decoration:underline;
+    font-size:18px;
+}
+
+.subtitulo{
+    font-style:italic;
+    margin-bottom:10px;
+}
+
+/* INPUT */
+input{
+    padding:8px;
+    margin:5px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+/* BOTON */
+button{
+    padding:8px 12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+/* RESULTADO */
+.resultado{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-50px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu">
+    <h2>🎓 PORTAL</h2>
+
+    <button onclick="mostrar('inicio')">Inicio</button>
+    <button onclick="mostrar('ej1')">Ejercicio 1</button>
+    <button onclick="mostrar('ej2')">Ejercicio 2</button>
+    <button onclick="mostrar('ej3')">Ejercicio 3</button>
+    <button onclick="mostrar('ej4')">Ejercicio 4</button>
+    <button onclick="mostrar('ej5')">Ejercicio 5</button>
+    <button onclick="mostrar('ej6')">Ejercicio 6</button>
+    <button onclick="mostrar('ej7')">Ejercicio 7</button>
+    <button onclick="mostrar('ej8')">Ejercicio 8</button>
+    <button onclick="mostrar('ej9')">Ejercicio 9</button>
+    <button onclick="mostrar('ej10')">Ejercicio 10</button>
+</div>
+
+<div class="contenido">
+
+<div class="titulo">
+🚀 <b><i>PORTAL EDUCATIVO INSTITUCIONAL</i></b>
+</div>
+
+<!-- INICIO -->
+<div id="inicio" class="card" style="display:block;">
+<p><b><i>Trabajo práctico de JavaScript desarrollado de forma profesional.</i></b></p>
+</div>
+
+<!-- EJERCICIOS -->
+<div id="ej1" class="card">
+<div class="ejercicio">Ejercicio 1</div>
+<div class="subtitulo">Determinar si un número es positivo, negativo o cero</div>
+<input id="n1">
+<button onclick="r1.innerHTML=n1.value>0?'Positivo':n1.value<0?'Negativo':'Cero'">Evaluar</button>
+<p class="resultado" id="r1"></p>
+</div>
+
+<div id="ej2" class="card">
+<div class="ejercicio">Ejercicio 2</div>
+<div class="subtitulo">Calcular el promedio de 3 notas</div>
+<input id="a"><input id="b"><input id="c">
+<button onclick="r2.innerHTML=((+a.value+ +b.value+ +c.value)/3).toFixed(2)">Calcular</button>
+<p class="resultado" id="r2"></p>
+</div>
+
+<div id="ej3" class="card">
+<div class="ejercicio">Ejercicio 3</div>
+<div class="subtitulo">Mostrar el mayor de tres números</div>
+<input id="m1"><input id="m2"><input id="m3">
+<button onclick="r3.innerHTML=Math.max(+m1.value,+m2.value,+m3.value)">Calcular</button>
+<p class="resultado" id="r3"></p>
+</div>
+
+<div id="ej4" class="card">
+<div class="ejercicio">Ejercicio 4</div>
+<div class="subtitulo">Determinar si una persona es mayor de edad</div>
+<input id="edad">
+<button onclick="r4.innerHTML=edad.value>=18?'Mayor de edad':'Menor de edad'">Verificar</button>
+<p class="resultado" id="r4"></p>
+</div>
+
+<div id="ej5" class="card">
+<div class="ejercicio">Ejercicio 5</div>
+<div class="subtitulo">Calcular el descuento según monto de compra</div>
+<input id="monto">
+<button onclick="let m=+monto.value; r5.innerHTML='Total: '+(m-(m>=100?m*0.1:m>=50?m*0.05:0))">Calcular</button>
+<p class="resultado" id="r5"></p>
+</div>
+
+<div id="ej6" class="card">
+<div class="ejercicio">Ejercicio 6</div>
+<div class="subtitulo">Convertir grados Celsius a Fahrenheit</div>
+<input id="cel">
+<button onclick="r6.innerHTML=(cel.value*9/5+32).toFixed(2)+' °F'">Convertir</button>
+<p class="resultado" id="r6"></p>
+</div>
+
+<div id="ej7" class="card">
+<div class="ejercicio">Ejercicio 7</div>
+<div class="subtitulo">Determinar si un año es bisiesto</div>
+<input id="anio">
+<button onclick="let a=anio.value; r7.innerHTML=((a%4==0&&a%100!=0)||a%400==0)?'Bisiesto':'No bisiesto'">Verificar</button>
+<p class="resultado" id="r7"></p>
+</div>
+
+<div id="ej8" class="card">
+<div class="ejercicio">Ejercicio 8</div>
+<div class="subtitulo">Calcular el área de un triángulo</div>
+<input id="base"><input id="altura">
+<button onclick="r8.innerHTML='Área: '+(base.value*altura.value)/2">Calcular</button>
+<p class="resultado" id="r8"></p>
+</div>
+
+<div id="ej9" class="card">
+<div class="ejercicio">Ejercicio 9</div>
+<div class="subtitulo">Mostrar el día de la semana según un número (1-7)</div>
+<input id="dia">
+<button onclick="let d=['','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']; r9.innerHTML=d[dia.value]">Mostrar</button>
+<p class="resultado" id="r9"></p>
+</div>
+
+<div id="ej10" class="card">
+<div class="ejercicio">Ejercicio 10</div>
+<div class="subtitulo">Determinar si un número es múltiplo de 3 y 5</div>
+<input id="num">
+<button onclick="r10.innerHTML=(num.value%3==0&&num.value%5==0)?'Sí es múltiplo':'No es múltiplo'">Verificar</button>
+<p class="resultado" id="r10"></p>
+</div>
+
+</div>
+
+<script>
+function mostrar(id){
+    document.querySelectorAll(".card").forEach(c=>c.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+</script>
+
+</body>
+</html>

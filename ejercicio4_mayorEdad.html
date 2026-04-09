@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mayor de Edad</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+        }
+
+        .contenedor {
+            background: white;
+            padding: 25px;
+            width: 320px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 12px rgba(0,0,0,0.2);
+        }
+
+        input, button {
+            margin: 10px;
+            padding: 8px;
+            width: 85%;
+        }
+
+        button {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .ok {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+    <h2>Verificar Edad</h2>
+
+    <input type="number" id="edad" placeholder="Ingrese su edad">
+
+    <button id="btnVerificar">Verificar</button>
+
+    <p id="resultado"></p>
+</div>
+
+<script>
+function verificarEdad() {
+    let edad = Number(document.getElementById("edad").value);
+
+    // Validación
+    if (isNaN(edad) || edad < 0) {
+        document.getElementById("resultado").innerHTML =
+            "<span class='error'>⚠️ Ingrese una edad válida</span>";
+        return;
+    }
+
+    // Proceso lógico
+    if (edad >= 18) {
+        document.getElementById("resultado").innerHTML =
+            "<span class='ok'>✅ Es mayor de edad</span>";
+    } else {
+        document.getElementById("resultado").innerHTML =
+            "<span class='error'>❌ Es menor de edad</span>";
+    }
+}
+
+// Evento
+document.getElementById("btnVerificar").addEventListener("click", verificarEdad);
+</script>
+
+</body>
+</html>
